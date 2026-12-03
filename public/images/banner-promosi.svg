@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f4c81"/>
+      <stop offset="1" stop-color="#1fa37a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="180" fill="#ffffff" opacity="0.08"/>
+  <circle cx="960" cy="380" r="140" fill="#ffffff" opacity="0.08"/>
+
+  <!-- Ilustrasi sekolah -->
+  <g transform="translate(790,110)">
+    <rect x="0" y="90" width="340" height="150" rx="8" fill="#ffffff"/>
+    <polygon points="-15,92 170,10 355,92" fill="#ffd166"/>
+    <rect x="145" y="150" width="50" height="90" fill="#0f4c81"/>
+    <rect x="30" y="125" width="60" height="50" fill="#bfe3f5"/>
+    <rect x="250" y="125" width="60" height="50" fill="#bfe3f5"/>
+    <circle cx="170" cy="62" r="14" fill="#0f4c81"/>
+    <circle cx="300" cy="40" r="34" fill="#1fa37a"/>
+    <path d="M285 40 l11 12 l20 -24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#ffffff">
+    <text x="60" y="80" font-size="22" font-weight="600" letter-spacing="3" opacity="0.9">SISTEM PENGADUAN FASILITAS SEKOLAH</text>
+    <text x="60" y="165" font-size="76" font-weight="800">SekolahBaik</text>
+    <text x="60" y="220" font-size="32" font-weight="500">Lapor kerusakan, sekolah makin nyaman.</text>
+    <text x="60" y="262" font-size="22" opacity="0.92">✔ Mudah dilaporkan   ✔ Dipantau real-time   ✔ Cepat ditindaklanjuti</text>
+    <rect x="60" y="298" width="260" height="56" rx="28" fill="#ffd166"/>
+    <text x="190" y="334" font-size="24" font-weight="700" fill="#0f4c81" text-anchor="middle">Lapor Sekarang →</text>
+  </g>
+</svg>
