@@ -47,7 +47,10 @@ class ReportWorkflowTest extends TestCase
             ->assertSeeText('Proyektor tidak menyala')
             ->assertSeeText('Komputer sering mati')
             ->assertSeeText('Ditugaskan ke saya')
-            ->assertSeeText('Tidak memenuhi kriteria');
+            ->assertSeeText('Tidak memenuhi kriteria')
+            ->assertDontSee('/petugas/reports');
+
+        $this->actingAs($petugas)->get('/petugas/reports')->assertNotFound();
     }
 
     public function test_admin_receives_403_when_submitting_a_status_change(): void

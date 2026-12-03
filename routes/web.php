@@ -47,7 +47,6 @@ Route::middleware('auth')->group(function (): void {
 
 Route::prefix('petugas')->name('petugas.')->middleware(['auth', 'role:Petugas Sarpras'])->group(function (): void {
     Route::get('/dashboard', [PetugasReportController::class, 'index'])->name('dashboard');
-    Route::get('/reports', [PetugasReportController::class, 'index'])->name('reports.index');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Admin'])->group(function (): void {

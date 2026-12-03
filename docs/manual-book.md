@@ -205,7 +205,7 @@ Halaman **Laporan ruangan** digunakan Guru untuk memantau laporan kerusakan pada
 
 ### 4.5. User Petugas Sarpras
 
-Pada tampilan **RUANG PETUGAS**, menu navigasi yang tersedia di sidebar kiri adalah **Dashboard** dan **Semua laporan**.
+Pada tampilan **RUANG PETUGAS**, menu navigasi yang tersedia di sidebar kiri adalah **Dashboard**.
 
 #### a. Dashboard Petugas & Daftar Semua Laporan
 

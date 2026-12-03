@@ -36,7 +36,6 @@
             ],
             'Petugas Sarpras' => [
                 ['label' => 'Dashboard', 'icon' => 'bi-grid-1x2', 'route' => 'petugas.dashboard', 'active' => 'petugas.dashboard'],
-                ['label' => 'Semua laporan', 'icon' => 'bi-list-ul', 'route' => 'petugas.reports.index', 'active' => 'petugas.reports.*'],
             ],
             'Admin' => [
                 ['label' => 'Dashboard', 'icon' => 'bi-grid-1x2', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],

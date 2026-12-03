@@ -109,7 +109,7 @@ Font Inter (Google Fonts via CDN, fallback system-ui, sans-serif). line-height 1
 Menu sidebar per role:
 - Siswa: Beranda, Laporan saya, Buat pengaduan
 - Guru: Beranda, Laporan saya, Buat pengaduan, Laporan ruangan
-- Petugas: Dashboard, Semua laporan
+- Petugas: Dashboard
 - Admin: Dashboard, Semua laporan, Akun, Kategori, Gedung, Rayon, Ruangan, Barang
 
 ## 6. Isi halaman penting
