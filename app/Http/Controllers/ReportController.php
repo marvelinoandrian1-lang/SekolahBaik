@@ -12,6 +12,7 @@ use App\Models\ReportAttachment;
 use App\Models\Role;
 use App\Models\Room;
 use App\Models\User;
+use App\Services\ExcelExportService;
 use App\Services\ReportService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -19,6 +20,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
@@ -38,6 +40,50 @@ class ReportController extends Controller
             'reports' => $reports,
             'categories' => Category::query()->orderBy('name')->get(['id', 'name']),
         ]);
+    }
+
+    public function exportMine(Request $request, ExcelExportService $excelExportService): BinaryFileResponse
+    {
+        $user = $request->user();
+        $reports = Report::query()
+            ->visibleTo($user)
+            ->where('reporter_user_id', $user->getKey())
+            ->with(['category', 'room.building', 'item'])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+
+        $rows = $reports->values()->map(fn (Report $report, int $index): array => [
+            $index + 1,
+            $report->code,
+            $report->title,
+            $report->category->name,
+            $report->room->building->name,
+            $report->room->name,
+            $report->item ? $report->item->name.' ('.$report->item->inventory_code.')' : '—',
+            $report->description,
+            $report->status->label(),
+            $report->created_at->format('d/m/Y H:i'),
+        ]);
+
+        return $excelExportService->download(
+            filename: 'laporan-saya-'.now()->format('Y-m-d').'.xlsx',
+            sheetName: 'Laporan Saya',
+            headers: ['No', 'Kode Laporan', 'Judul', 'Kategori', 'Gedung', 'Ruangan', 'Barang', 'Deskripsi', 'Status', 'Tanggal Dibuat'],
+            rows: $rows,
+            columnWidths: [
+                1 => 6.0,
+                2 => 16.0,
+                3 => 28.0,
+                4 => 18.0,
+                5 => 18.0,
+                6 => 18.0,
+                7 => 26.0,
+                8 => 38.0,
+                9 => 14.0,
+                10 => 18.0,
+            ],
+        );
     }
 
     public function create(): View

@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreCategoryRequest;
 use App\Http\Requests\Admin\UpdateCategoryRequest;
 use App\Models\Category;
+use App\Services\ExcelExportService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class CategoryController extends Controller
 {
@@ -16,6 +18,36 @@ class CategoryController extends Controller
         return view('admin.categories.index', [
             'categories' => Category::query()->orderBy('name')->get(),
         ]);
+    }
+
+    public function export(ExcelExportService $excelExportService): BinaryFileResponse
+    {
+        $categories = Category::query()
+            ->withCount(['items', 'reports'])
+            ->orderBy('name')
+            ->get();
+
+        $rows = $categories->values()->map(fn (Category $category, int $index): array => [
+            $index + 1,
+            $category->name,
+            $category->description ?: '—',
+            (int) $category->items_count,
+            (int) $category->reports_count,
+        ]);
+
+        return $excelExportService->download(
+            filename: 'data-kategori-'.now()->format('Y-m-d').'.xlsx',
+            sheetName: 'Kategori',
+            headers: ['No', 'Nama Kategori', 'Deskripsi', 'Jumlah Barang', 'Jumlah Laporan'],
+            rows: $rows,
+            columnWidths: [
+                1 => 6.0,
+                2 => 26.0,
+                3 => 44.0,
+                4 => 16.0,
+                5 => 16.0,
+            ],
+        );
     }
 
     public function create(): View

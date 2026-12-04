@@ -7,10 +7,12 @@ use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\ExcelExportService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class UserController extends Controller
 {
@@ -27,6 +29,40 @@ class UserController extends Controller
             ->get();
 
         return view('admin.users.index', compact('users', 'roles', 'selectedRoleId'));
+    }
+
+    public function export(Request $request, ExcelExportService $excelExportService): BinaryFileResponse
+    {
+        $roleId = $request->query('role_id');
+        $selectedRoleId = is_string($roleId) && ctype_digit($roleId) ? $roleId : null;
+
+        $users = User::query()
+            ->with('role')
+            ->when($selectedRoleId !== null, fn (Builder $query) => $query->where('role_id', $selectedRoleId))
+            ->orderBy('name')
+            ->get();
+
+        $rows = $users->values()->map(fn (User $user, int $index): array => [
+            $index + 1,
+            $user->name,
+            $user->email,
+            $user->role?->name ?? '—',
+            $user->created_at?->format('d/m/Y H:i') ?? '—',
+        ]);
+
+        return $excelExportService->download(
+            filename: 'data-akun-'.now()->format('Y-m-d').'.xlsx',
+            sheetName: 'Kelola Akun',
+            headers: ['No', 'Nama', 'Email', 'Peran', 'Tanggal Dibuat'],
+            rows: $rows,
+            columnWidths: [
+                1 => 6.0,
+                2 => 28.0,
+                3 => 32.0,
+                4 => 20.0,
+                5 => 18.0,
+            ],
+        );
     }
 
     public function create(): View

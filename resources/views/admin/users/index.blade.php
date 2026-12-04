@@ -4,9 +4,14 @@
 
 @section('content')
     <x-page-header title="Akun pengguna" subtitle="Kelola akun warga sekolah dan perannya.">
-        <a class="btn sb-button-primary" href="{{ route('admin.users.create') }}">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah akun
-        </a>
+        <div class="sb-page-actions">
+            <a class="btn sb-button-export" href="{{ route('admin.users.export', $selectedRoleId !== null ? ['role_id' => $selectedRoleId] : []) }}">
+                <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>Export Excel
+            </a>
+            <a class="btn sb-button-primary" href="{{ route('admin.users.create') }}">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah akun
+            </a>
+        </div>
     </x-page-header>
 
     <x-flash-alert :message="session('error')" type="danger" />

@@ -3,7 +3,15 @@
 @section('title', $title)
 
 @section('content')
-    <x-page-header :title="$title" :subtitle="$subtitle" />
+    <x-page-header :title="$title" :subtitle="$subtitle">
+        @if ($assignedUserId !== null && auth()->user()->isPetugas())
+            <div class="sb-page-actions">
+                <a class="btn sb-button-export" href="{{ route('petugas.assignments.export') }}">
+                    <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>Export Excel Penugasan
+                </a>
+            </div>
+        @endif
+    </x-page-header>
 
     @if ($statusCounts !== null)
         <section class="mb-4" aria-labelledby="report-summary-heading">

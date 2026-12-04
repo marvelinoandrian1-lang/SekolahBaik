@@ -4,9 +4,14 @@
 
 @section('content')
     <x-page-header title="Kategori" subtitle="Kelola kategori fasilitas sekolah.">
-        <a class="btn sb-button-primary" href="{{ route('admin.categories.create') }}">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah kategori
-        </a>
+        <div class="sb-page-actions">
+            <a class="btn sb-button-export" href="{{ route('admin.categories.export') }}">
+                <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>Export Excel
+            </a>
+            <a class="btn sb-button-primary" href="{{ route('admin.categories.create') }}">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah kategori
+            </a>
+        </div>
     </x-page-header>
 
     <x-flash-alert :message="session('error')" type="danger" />

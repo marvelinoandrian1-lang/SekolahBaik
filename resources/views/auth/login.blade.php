@@ -27,14 +27,7 @@
 
                 <x-flash-alert :message="session('success')" />
 
-                <div class="sb-login-tabs" role="tablist" aria-label="Pilihan tampilan masuk">
-                    <button class="sb-login-tab" type="button" role="tab" aria-selected="true" data-login-tab="student">
-                        Siswa
-                    </button>
-                    <button class="sb-login-tab" type="button" role="tab" aria-selected="false" data-login-tab="staff">
-                        Guru &amp; Petugas
-                    </button>
-                </div>
+
 
                 <form method="POST" action="{{ route('login.store') }}" data-login-form>
                     @csrf
@@ -62,7 +55,7 @@
                     </p>
 
                     <button class="btn sb-button-primary sb-login-submit" type="submit">
-                        <span data-login-submit>Masuk sebagai siswa</span>
+                        <span data-login-submit>Masuk</span>
                         <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </button>
                 </form>

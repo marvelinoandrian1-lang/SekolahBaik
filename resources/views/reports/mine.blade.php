@@ -4,9 +4,16 @@
 
 @section('content')
     <x-page-header title="Laporan saya" subtitle="Pantau pengaduan yang pernah kamu kirim.">
-        <a class="btn sb-button-primary" href="{{ route('reports.create') }}">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Buat Pengaduan
-        </a>
+        <div class="sb-page-actions">
+            @if (auth()->user()->isGuru())
+                <a class="btn sb-button-export" href="{{ route('reports.mine.export') }}">
+                    <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>Export Excel
+                </a>
+            @endif
+            <a class="btn sb-button-primary" href="{{ route('reports.create') }}">
+                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Buat Pengaduan
+            </a>
+        </div>
     </x-page-header>
 
     @if ($reports->isEmpty())

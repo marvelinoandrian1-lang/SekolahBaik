@@ -32,6 +32,8 @@ Route::middleware(['auth', 'role:Siswa,Guru'])->group(function (): void {
     Route::get('/ruangan/{room}/barang', [ReportController::class, 'items'])->name('rooms.items.index');
 
     Route::middleware('role:Guru')->group(function (): void {
+        Route::get('/laporan-saya/export', [ReportController::class, 'exportMine'])
+            ->name('reports.mine.export');
         Route::get('/laporan-ruangan', [TeacherRoomReportController::class, 'index'])
             ->name('guru.rooms.reports.index');
     });
@@ -47,6 +49,7 @@ Route::middleware('auth')->group(function (): void {
 
 Route::prefix('petugas')->name('petugas.')->middleware(['auth', 'role:Petugas Sarpras'])->group(function (): void {
     Route::get('/dashboard', [PetugasReportController::class, 'index'])->name('dashboard');
+    Route::get('/penugasan/export', [PetugasReportController::class, 'export'])->name('assignments.export');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Admin'])->group(function (): void {
@@ -54,8 +57,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Admin'])->grou
     Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
     Route::post('/reports/{report}/assignment', [AdminReportController::class, 'assign'])->name('reports.assign');
 
+    Route::get('/categories/export', [CategoryController::class, 'export'])->name('categories.export');
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('buildings', BuildingController::class)->except(['show']);
+    Route::get('/users/export', [UserController::class, 'export'])->name('users.export');
     Route::resource('users', UserController::class)->except(['show']);
     Route::resource('rayons', RayonController::class)->except(['show']);
     Route::resource('rooms', RoomController::class)->except(['show']);
